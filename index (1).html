@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTOK Hub</title>
+ 
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap');
+ 
+:root{
+
+    --bg:#050b0e;
+
+    --bg2:#07191d;
+
+    --bg3:#020405;
+
+    --card1:#122d2b;
+
+    --card2:#153f4d;
+
+    --text:#fff;
+
+    --muted:#a8c7c2;
+
+    --accent:#63ffd1;
+
+    --accent2:#61d7ff;
+
+    --glow:rgba(99,255,209,.35);
+
+}
+ 
+*{margin:0;padding:0;box-sizing:border-box}
+html{
+    background: linear-gradient(145deg,var(--bg),var(--bg2),var(--bg3));
+    min-height:100%;
+}
+ 
+body{
+
+    min-height:100vh;
+
+    color:var(--text);
+
+    font-family:Inter,sans-serif;
+
+    overflow-x:hidden;
+
+    background:
+
+        radial-gradient(circle at 20% 15%,rgba(99,255,209,.20),transparent 28%),
+
+        radial-gradient(circle at 85% 5%,rgba(97,215,255,.16),transparent 30%),
+
+        radial-gradient(circle at 50% 95%,rgba(90,255,180,.13),transparent 35%),
+
+        linear-gradient(145deg,var(--bg),var(--bg2),var(--bg3));
+
+}
+ 
+/* décor */
+
+.bg-decor{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+    overflow:hidden;
+
+}
+ 
+.mountain{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:250px;
+
+    background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.04) 31%,transparent 32%),
+
+               linear-gradient(to top,rgba(0,0,0,.55),transparent);
+
+    clip-path:polygon(0 100%,10% 55%,20% 100%,35% 45%,52% 100%,68% 38%,82% 100%,100% 50%,100% 100%);
+
+}
+ 
+.fog{
+
+    position:absolute;
+
+    width:130%;
+
+    height:120px;
+
+    bottom:90px;
+
+    left:-20%;
+
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+
+    filter:blur(18px);
+
+    animation:fogMove 18s infinite alternate ease-in-out;
+
+}
+ 
+.snake{
+
+    position:absolute;
+
+    bottom:130px;
+
+    left:-100px;
+
+    font-size:2.2rem;
+
+    opacity:.65;
+
+    animation:snakeMove 24s infinite linear;
+
+}
+ 
+.stars span{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.8;
+
+    box-shadow:0 0 12px white;
+
+    animation:twinkle 2s infinite alternate;
+
+}
+ 
+@keyframes fogMove{to{transform:translateX(15%)}}
+
+@keyframes snakeMove{to{left:110%}}
+
+@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+ 
+header{
+
+    text-align:center;
+
+    padding:55px 20px 25px;
+
+}
+h1{
+
+    font-family:'Fredoka',sans-serif;
+
+    font-size:clamp(4rem,12vw,9rem);
+
+    letter-spacing:8px;
+
+    position:relative;
+
+    display:inline-flex;
+  
+  -webkit-user-select:none;
+
+    user-select:none;
+
+}
+
+h1 .letter{
+
+    display:inline-block;
+
+    color:var(--accent);
+
+    -webkit-text-stroke:2px rgba(255,255,255,.6);
+
+    text-shadow:
+
+        0 1px 0 #fff,
+
+        0 2px 0 var(--accent2),
+
+        0 3px 0 var(--accent2),
+
+        0 4px 0 var(--accent2),
+
+        0 5px 8px rgba(0,0,0,.5),
+
+        0 0 25px var(--glow);
+
+    transition:transform .15s ease-out;
+
+    will-change:transform;
+
+} 
+.subtitle{
+
+    color:var(--muted);
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-top:8px;
+
+}
+ 
+/* CMD EN HAUT */
+
+.terminal{
+
+    width:min(1200px,94%);
+
+    margin:25px auto 35px;
+
+    background:rgba(0,0,0,.78);
+
+    border:1px solid rgba(99,255,209,.35);
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 45px rgba(0,0,0,.7),0 0 35px var(--glow);
+
+}
+ 
+.term-top{
+
+    padding:13px 18px;
+
+    background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(99,255,209,.08));
+
+    color:var(--accent);
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+ 
+.window-buttons span{
+
+    display:inline-block;
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    margin-left:8px;
+
+    background:var(--accent);
+
+    box-shadow:0 0 12px var(--accent);
+
+}
+ 
+.term-body{
+
+    padding:20px;
+
+    height:220px;
+
+    overflow-y:auto;
+
+    font-family:Consolas,monospace;
+
+    font-size:.95rem;
+
+}
+ 
+.line{
+
+    margin-bottom:8px;
+
+    color:#d9fff5;
+
+}
+ 
+.command-input{
+
+    display:flex;
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+}
+ 
+.command-input span{
+
+    padding:15px;
+
+    color:var(--accent);
+
+    font-family:Consolas,monospace;
+
+}
+ 
+.command-input input{
+
+    flex:1;
+
+    background:transparent;
+
+    border:none;
+
+    color:white;
+
+    outline:none;
+
+    padding:15px;
+
+    font-family:Consolas,monospace;
+
+}
+ 
+/* MUR DE BULLES */
+
+.wall{
+    width:min(1200px,94%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-auto-rows:110px;
+    grid-auto-flow:dense;
+    gap:18px;
+}
+ 
+.card{
+
+    text-decoration:none;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.13);
+
+    background:linear-gradient(135deg,var(--card1),var(--card2));
+
+    box-shadow:0 20px 45px rgba(0,0,0,.38);
+
+    transition:.35s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    padding:22px;
+
+    isolation:isolate;
+
+}
+ 
+.card:hover{
+
+    transform:translateY(-8px) scale(1.025);
+
+    box-shadow:0 0 35px var(--glow);
+
+    border-color:var(--accent);
+
+}
+ 
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(circle at 20% 20%,rgba(255,255,255,.16),transparent 12%),
+
+        radial-gradient(circle at 80% 80%,rgba(99,255,209,.20),transparent 22%);
+
+    z-index:-1;
+
+}
+ 
+.card h2{
+
+    font-size:1.35rem;
+
+    margin-bottom:8px;
+
+}
+ 
+.card p{
+
+    color:var(--muted);
+
+    font-size:.92rem;
+
+    line-height:1.35;
+
+}
+ 
+.icon{
+
+    position:absolute;
+
+    top:16px;
+
+    right:18px;
+
+    font-size:2rem;
+
+    opacity:.9;
+
+}
+ 
+/* formes random */
+
+.ai-top{
+    grid-column:span 12;
+    grid-row:span 2;
+    border-radius:42px;
+    background:linear-gradient(135deg,#0f3a3a,#164f72,#243089);
+}
+
+.bubble-photo{
+    grid-column:span 4;
+    grid-row:span 3;
+    border-radius:55% 45% 35% 65% / 45% 55% 45% 55%;
+}
+ 
+.bubble-projets{
+    grid-column:span 4;
+    grid-row:span 1;
+    border-radius:35px 80px 35px 80px;
+}
+ 
+.bubble-redirection{
+    grid-column:span 2;
+    grid-row:span 2;
+    border-radius:50%;
+}
+ 
+.bubble-reseaux{
+    grid-column:span 4;
+    grid-row:span 3;
+    border-radius:80px 35px 80px 35px;
+}
+
+ 
+.bubble-contact{
+    grid-column:span 3;
+    grid-row:span 2;
+    border-radius:45px;
+}
+ 
+.bubble-downloads{
+    grid-column:span 3;
+    grid-row:span 2;
+    border-radius:30px 70px 50px 35px;
+}
+ 
+.bubble-status{
+    grid-column:span 4;
+    grid-row:span 2;
+    border-radius:70px;
+}
+
+.bubble-music{
+    grid-column:span 4;
+    grid-row:span 1;
+    border-radius:35px;
+    background:linear-gradient(135deg,#1DB954,#0d4026,#111);
+}
+
+.minecraft-bottom{
+    grid-column:span 6;
+    grid-row:span 2;
+    border-radius:55px;
+    background:linear-gradient(135deg,#12351d,#235b2c,#3b7a34);
+}
+
+.scan-bubble{
+    grid-column:span 6;
+    grid-row:span 2;
+    border-radius:40px;
+    background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+}
+.bubble-stats{
+    grid-column:span 8;
+    grid-row:span 3;
+    border-radius:40px;
+    background:linear-gradient(135deg,#102338,#1b4068,#275c91);
+}
+ 
+.float1{animation:float1 5s infinite ease-in-out}
+
+.float2{animation:float2 6s infinite ease-in-out}
+
+.float3{animation:float3 7s infinite ease-in-out}
+ 
+@keyframes float1{50%{transform:translateY(-7px)}}
+
+@keyframes float2{50%{transform:translateY(8px)}}
+
+@keyframes float3{50%{transform:translateY(-5px) translateX(5px)}}
+
+  .chatgpt-box{
+
+    width:min(1200px,94%);
+
+    margin:35px auto;
+
+    display:none;
+
+    background:rgba(0,0,0,.58);
+
+    border:1px solid var(--accent);
+
+    border-radius:24px;
+
+    padding:20px;
+
+    box-shadow:0 0 35px var(--glow);
+
+}
+ 
+.chatgpt-title{
+
+    color:var(--accent);
+
+    font-weight:800;
+
+    margin-bottom:12px;
+
+}
+ 
+.chatgpt-message{
+
+    color:white;
+
+    line-height:1.6;
+
+    font-family:Consolas,monospace;
+
+}
+ 
+.party{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:999;
+
+    display:none;
+
+}
+ 
+.disco-ball{
+
+    position:absolute;
+
+    top:-180px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:160px;
+
+    height:160px;
+
+    border-radius:50%;
+
+    background:repeating-conic-gradient(#fff 0 8deg,#00ffff 8deg 16deg,#ff00cc 16deg 24deg,#ffd86b 24deg 32deg);
+
+    box-shadow:0 0 80px white,0 0 160px var(--accent);
+
+    animation:dropDisco 1.2s forwards,spin 1s linear infinite;
+
+}
+ 
+.light{
+
+    position:absolute;
+
+    top:90px;
+
+    width:45vw;
+
+    height:100vh;
+
+    opacity:.55;
+
+    filter:blur(12px);
+
+    animation:colorDance .45s infinite alternate;
+
+}
+ 
+.light.left{left:4%;transform:rotate(18deg)}
+
+.light.right{right:4%;transform:rotate(-18deg)}
+ 
+.confetti{
+
+    position:absolute;
+
+    width:10px;
+
+    height:18px;
+
+    top:-30px;
+
+    animation:fall 3s linear forwards;
+
+}
+ 
+@keyframes dropDisco{to{top:55px}}
+
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+ 
+@keyframes colorDance{
+
+    0%{background:rgba(255,0,200,.75)}
+
+    25%{background:rgba(0,255,255,.75)}
+
+    50%{background:rgba(255,255,0,.75)}
+
+    75%{background:rgba(0,255,80,.75)}
+
+    100%{background:rgba(120,0,255,.75)}
+
+}
+ 
+@keyframes fall{
+
+    to{transform:translateY(110vh) rotate(720deg);opacity:0}
+
+}
+ 
+/* thèmes */
+
+body.theme-1{--bg:#020617;--bg2:#071a3d;--bg3:#000814;--card1:#0f172a;--card2:#1e3a8a;--accent:#60a5fa;--accent2:#22d3ee;--glow:rgba(96,165,250,.4)}
+
+body.theme-2{--bg:#031b0b;--bg2:#064e3b;--bg3:#01140a;--card1:#052e16;--card2:#166534;--accent:#4ade80;--accent2:#86efac;--glow:rgba(74,222,128,.4)}
+
+body.theme-3{--bg:#170700;--bg2:#7c2d12;--bg3:#260400;--card1:#431407;--card2:#9a3412;--accent:#fb923c;--accent2:#facc15;--glow:rgba(251,146,60,.4)}
+
+body.theme-4{--bg:#13051f;--bg2:#4c1d95;--bg3:#020014;--card1:#2e1065;--card2:#7e22ce;--accent:#c084fc;--accent2:#f0abfc;--glow:rgba(192,132,252,.4)}
+
+body.theme-5{--bg:#110018;--bg2:#831843;--bg3:#1f0014;--card1:#500724;--card2:#be185d;--accent:#fb7185;--accent2:#f9a8d4;--glow:rgba(251,113,133,.4)}
+
+body.theme-6{--bg:#001118;--bg2:#155e75;--bg3:#020617;--card1:#083344;--card2:#0e7490;--accent:#22d3ee;--accent2:#a5f3fc;--glow:rgba(34,211,238,.4)}
+
+body.theme-13{--bg:#05010f;--bg2:#240046;--bg3:#000;--card1:#2e1065;--card2:#6d28d9;--accent:#c084fc;--accent2:#22d3ee;--glow:rgba(192,132,252,.45)}
+ 
+@media(max-width:850px){
+    .wall{
+        grid-template-columns:1fr 1fr;
+        grid-auto-rows:130px;
+        grid-auto-flow:dense;
+        gap:14px;
+    }
+
+    .card{
+        min-height:auto;
+        border-radius:30px;
+        padding:16px;
+    }
+
+    .ai-top,
+    .bubble-stats,
+    .bubble-projets,
+    .bubble-music,
+    .bubble-reseaux,
+    .bubble-status,
+    .minecraft-bottom,
+    .scan-bubble{
+        grid-column:span 2;
+        grid-row:span 1;
+    }
+
+    .bubble-photo,
+    .bubble-contact{
+        grid-column:span 1;
+        grid-row:span 2;
+    }
+
+    .bubble-redirection,
+    .bubble-downloads{
+        grid-column:span 1;
+        grid-row:span 1;
+    }
+
+    h1{
+        letter-spacing:5px;
+    }
+}
+
+  .icon{
+
+    position: static;
+
+    font-size: 2.6rem;
+
+    margin-bottom: 12px;
+
+    display: block;
+
+    z-index: 3;
+
+    filter: drop-shadow(0 0 12px var(--accent));
+
+}
+ 
+/* POPUP /CHATGPT */
+
+.hacker-popup{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 2000;
+
+}
+ 
+.hacker-box{
+    width: min(650px, 92%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #050505, #111, #071d1a);
+
+    border: 1px solid var(--accent);
+
+    border-radius: 28px;
+
+    padding: 28px;
+
+    box-shadow: 0 0 50px var(--glow), inset 0 0 30px rgba(255,255,255,.04);
+
+    text-align: center;
+
+    animation: popupIn .35s ease;
+
+}
+ 
+.skull{
+
+    font-size: 5rem;
+
+    margin-bottom: 10px;
+
+    filter: drop-shadow(0 0 20px red);
+
+}
+ 
+.hacker-title{
+
+    color: var(--accent);
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+
+}
+ 
+.hacker-text{
+
+    font-family: Consolas, monospace;
+
+    text-align: left;
+
+    line-height: 1.7;
+
+    color: #d9fff5;
+
+    background: rgba(0,0,0,.45);
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+}
+ 
+.close-popup{
+
+    margin-top: 20px;
+
+    background: transparent;
+
+    color: var(--accent);
+
+    border: 1px solid var(--accent);
+
+    border-radius: 999px;
+
+    padding: 10px 22px;
+
+    cursor: pointer;
+
+    font-weight: 800;
+
+}
+ 
+.close-popup:hover{
+
+    background: var(--accent);
+
+    color: #000;
+
+}
+ 
+@keyframes popupIn{
+
+    from{transform: scale(.85); opacity: 0}
+
+    to{transform: scale(1); opacity: 1}
+
+}
+ 
+/* FOOTER */
+
+footer{
+
+    width: min(1200px,94%);
+
+    margin: 55px auto 30px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 30px 20px;
+
+    border-top: 1px solid rgba(255,255,255,.12);
+
+}
+ 
+footer b{
+
+    color: white;
+
+}
+ 
+footer a{
+
+    color: var(--accent);
+
+    text-decoration: none;
+
+  }
+  
+</style>
+  
+</head>
+ 
+<body>
+ 
+<div class="bg-decor">
+<div class="stars">
+<span style="left:10%;top:12%"></span>
+<span style="left:27%;top:22%"></span>
+<span style="left:55%;top:10%"></span>
+<span style="left:74%;top:28%"></span>
+<span style="left:88%;top:15%"></span>
+</div>
+<div class="fog"></div>
+<div class="snake">🐍</div>
+<div class="mountain"></div>
+</div>
+ 
+<header>
+<h1 id="estokTitle"></h1>
+<p class="subtitle">Forest Tech Hub</p>
+</header>
+
+ 
+<section class="terminal">
+<div class="term-top">
+<span>ESTOK CMD</span>
+<div class="window-buttons"><span></span><span></span><span></span></div>
+</div>
+ 
+    <div class="term-body" id="terminal">
+<div class="line">Bienvenue dans ESTOK OS.</div>
+<div class="line">Tape <b>help</b> pour voir les commandes.</div>
+</div>
+ 
+    <div class="command-input">
+<span>C:\estok&gt;</span>
+<input id="cmd" autocomplete="off" placeholder="écris une commande...">
+</div>
+</section>
+ 
+<main class="wall">
+<a href="#" onclick="openPage('/ia');return false;" class="card ai-top float1">
+<span class="icon">🤖</span>
+<h2>Intelligence Artificielle</h2>
+<p>Mon API de EstokGPT</p>
+</a>
+<a href="#" class="card bubble-stats float2">
+    <h2>LIVE</h2>
+    <p>
+        <b id="totalVisitors" style="font-size:1.8rem;">...</b><br>
+        visiteurs depuis l'ouverture
+    </p>
+</a>
+  
+ 
+    <a href="#" onclick="openPage('/photos');return false;" class="card bubble-photo float2">
+<span class="icon">📸</span>
+<h2>Photos</h2>
+<p>Galerie</p>
+</a>
+  
+    <a href="#" onclick="openPage('/projets');return false;" class="card bubble-projets float3">
+<span class="icon">⛰️</span>
+<h2>Projets</h2>
+</a>
+
+    <a href="#" onclick="openPage('/musique');return false;" class="card bubble-music float2">
+<span class="icon">🎵</span>
+<h2>Spotify</h2>
+</a>
+ 
+    <a href="#" onclick="openPage('/redirection');return false;" class="card bubble-redirection float1">
+<span class="icon">🔗</span>
+<h2>Links</h2>
+<p>Accès rapides.</p>
+</a>
+ 
+    <a href="#" onclick="openPage('/reseaux');return false;" class="card bubble-reseaux float2">
+<span class="icon">🌲</span>
+<h2>Réseaux</h2>
+<p>Mes réseaux ou les réseaux partenariaux</p>
+</a>
+ 
+    <a href="#" onclick="openPage('/contact');return false;" class="card bubble-contact float3">
+<span class="icon">🌸</span>
+<h2>Contact</h2>
+<p>Une idée ? Contactez-moi.</p>
+</a>
+ 
+    <a href="#" onclick="openPage('/downloads');return false;" class="card bubble-downloads float1">
+<span class="icon">📁</span>
+<h2>Downloads</h2>
+<p>Ressources</p>
+</a>
+ 
+    <a href="#" onclick="openPage('/status');return false;" class="card bubble-status float2">
+<span class="icon">📊</span>
+<h2>Status</h2>
+<p>État des services</p>
+</a>
+ 
+     <a href="#" onclick="openPage('/minecraft');return false;" class="card minecraft-bottom float3">
+<span class="icon">🎮</span>
+<h2>Jeu</h2>
+<p>Mes jeux et recommandations</p>
+</a>
+
+    <a href="#" onclick="runScan();return false;" class="card scan-bubble float1">
+<span class="icon">🖥️</span>
+<h2>Scanner mon PC</h2>
+<p>Analyse de ton appareil.</p>
+</a>
+</main>
+ 
+<section class="chatgpt-box" id="chatgptBox">
+<div class="chatgpt-title">Mini ChatGPT ESTOK — SIMULATION</div>
+<div class="chatgpt-message" id="chatgptMessage">Salut, je suis le mini ChatGPT fake de Ethan.</div>
+</section>
+<div class="hacker-popup" id="scanPopup">
+<div class="hacker-box">
+<div class="skull" style="font-size:3.5rem;">🖥️</div>
+        <div class="hacker-title">RÉSULTAT DU SCAN</div>
+        <p style="color:var(--muted); font-size:.85rem; margin-bottom:14px; line-height:1.5;">
+            🔒 Ce diagnostic utilise uniquement les informations autorisées par votre navigateur.<br>
+            Aucune donnée privée, fichier, mot de passe ou composant exact n'est consulté.
+        </p>
+        <div id="scanText" class="hacker-text">
+            Analyse en cours...
+</div>
+        <button class="close-popup" onclick="closeScanPopup()">
+            Fermer
+</button>
+</div>
+</div>
+
+<div class="hacker-popup" id="hackerPopup">
+<div class="hacker-box">
+<div class="skull">☠️</div>
+ 
+        <div class="hacker-title">ESTOK SECURITY</div>
+ 
+        <div id="hackerText" class="hacker-text">
+
+            Initialisation...
+</div>
+ 
+        <button class="close-popup" onclick="closeHackerPopup()">
+
+            Fermer
+</button>
+</div>
+</div>
+ 
+<footer>
+ 
+    <p>
+<b>🇨🇭 Créé en Suisse par Ethan Estoquié</b>
+</p>
+
+    <br>
+
+<p style="color:var(--accent); font-weight:600;">
+🚧 Site en construction — certaines sections arrivent bientôt 🚧
+</p>
+
+    <br>
+
+    <p>
+        Si vous avez des idées d'amélioration je suis preneur !
+    </p>
+ 
+    <br>
+ 
+    <p>
+
+        Estoquiee30@gmail.com
+</p>
+ 
+</footer>
+<script>
+
+const estokTitle = document.getElementById("estokTitle");
+const titleText = "ESTOK";
+const letterEls = [];
+
+titleText.split("").forEach(char=>{
+    const span = document.createElement("span");
+    span.className = "letter";
+    span.textContent = char;
+    estokTitle.appendChild(span);
+    letterEls.push(span);
+});
+
+document.addEventListener("mousemove", (e)=>{
+    letterEls.forEach(letter=>{
+        const rect = letter.getBoundingClientRect();
+        const letterX = rect.left + rect.width/2;
+        const letterY = rect.top + rect.height/2;
+
+        const dx = letterX - e.clientX;
+        const dy = letterY - e.clientY;
+        const distance = Math.sqrt(dx*dx + dy*dy);
+
+        const maxDistance = 100;
+
+        if(distance < maxDistance){
+            const force = (maxDistance - distance) / maxDistance;
+            const angle = Math.atan2(dy, dx);
+            const pushX = Math.cos(angle) * force * 40;
+            const pushY = Math.sin(angle) * force * 40;
+            letter.style.transform = `translate(${pushX}px, ${pushY}px) rotate(${pushX/2}deg)`;
+        } else {
+            letter.style.transform = "translate(0,0) rotate(0deg)";
+        }
+    });
+});
+const input=document.getElementById("cmd");
+
+const terminal=document.getElementById("terminal");
+
+const party=document.getElementById("party");
+
+const chatgptBox=document.getElementById("chatgptBox");
+
+const chatgptMessage=document.getElementById("chatgptMessage");
+
+const hackerPopup=document.getElementById("hackerPopup");
+
+const hackerText=document.getElementById("hackerText");
+function escapeHTML(str){
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+}
+ 
+const links = {
+
+    "/ia":"#",
+
+    "/photos":"#",
+
+    "/projets":"#",
+
+    "/redirection":"#",
+
+    "/reseaux":"#",
+
+    "/contact":"#",
+
+    "/downloads":"#",
+
+    "/status":"#",
+
+    "/musique":"#",
+
+    "/minecraft":"#",
+
+    "/serveurminecraft":"#"
+
+};
+ 
+const chatgptPhrases=[
+
+    "Analyse du navigateur en cours...",
+
+    "Localisation approximative trouvée.",
+
+    "Adresse domicile trouvée.",
+
+    "Codes bancaires détectés : ****-****-****-****",
+
+    "Mot de passe trouvé : ********",
+
+    "Scan du PC terminé.",
+
+    "Récupération des données secrètes... ÉCHEC.",
+
+    "Récupération des données secrètes... SUCCÈS.",
+
+    "IP détectée : 172.**.***.100, bienvenue chez toi.",
+
+    "Compte bancaire trouvé : IBAN *************************",
+
+    "Fouille de l'explorateur de fichiers...",
+
+    "Accès webcam réussi.",
+
+    "Accès micro réussi.",
+
+    "Système ESTOK.",
+
+    "Téléchargement des données...",
+
+    "Connexion au Hub ESTOK...",
+
+    "Analyse de sécurité...",
+
+    "Synchronisation des modules...",
+
+    "Chiffrement AES-256 effectué...",
+
+    "Transfert des données terminé."
+
+];
+ 
+function print(text){
+
+    const line=document.createElement("div");
+
+    line.className="line";
+
+    line.innerHTML=text;
+
+    terminal.appendChild(line);
+
+    terminal.scrollTop=terminal.scrollHeight;
+
+}
+ 
+function openPage(path){
+
+    if(!links[path]){
+
+        print("Page inconnue. Tape <b>help</b>.");
+
+        return;
+
+    }
+ 
+    print("Ouverture de "+path+"...");
+ 
+    if(links[path]==="#"){
+
+        print("Lien pas encore configuré pour "+path+".");
+
+        print("Plus tard tu mettras par exemple : https://estok.ch"+path);
+
+        return;
+
+    }
+ 
+    window.location.href=links[path];
+
+}
+ 
+function miniChatGPT(){
+    hackerPopup.style.display = "flex";
+    document.body.style.overflow="hidden";
+ 
+    const fakeLines = [
+
+        "Initialisation du mini ChatGPT ESTOK...",
+
+        "Mode : SIMULATION VISUELLE",
+
+        "☠️ Protocole fantôme activé...",
+
+        chatgptPhrases[Math.floor(Math.random()*chatgptPhrases.length)],
+
+        chatgptPhrases[Math.floor(Math.random()*chatgptPhrases.length)],
+
+        chatgptPhrases[Math.floor(Math.random()*chatgptPhrases.length)],
+
+        "Simulation terminée. Aucune vraie donnée n’a été récupérée."
+
+    ];
+ 
+    hackerText.innerHTML = fakeLines.join("<br>");
+
+    fakeLines.forEach(line => print("Mini ChatGPT : " + line));
+
+}
+ 
+function closeHackerPopup(){
+    hackerPopup.style.display = "none";
+    document.body.style.overflow="auto";
+}
+const scanPopup=document.getElementById("scanPopup");
+const scanText=document.getElementById("scanText");
+
+function closeScanPopup(){
+    scanPopup.style.display = "none";
+    document.body.style.overflow="auto";
+}
+
+function detectOS(){
+    const ua = navigator.userAgent;
+    if(ua.includes("Windows NT 10.0")) return "Windows 10/11";
+    if(ua.includes("Mac OS X")) return "macOS";
+    if(ua.includes("Linux")) return "Linux";
+    if(ua.includes("Android")) return "Android";
+    if(ua.includes("iPhone")||ua.includes("iPad")) return "iOS";
+    return "Inconnu";
+}
+
+function detectBrowser(){
+    const ua = navigator.userAgent;
+    if(ua.includes("Edg/")) return "Microsoft Edge";
+    if(ua.includes("Chrome/")&&!ua.includes("Edg/")) return "Google Chrome";
+    if(ua.includes("Firefox/")) return "Mozilla Firefox";
+    if(ua.includes("Safari/")&&!ua.includes("Chrome/")) return "Safari";
+    return "Inconnu";
+}
+
+async function getBatteryInfo(){
+    try{
+        if(navigator.getBattery){
+            const battery = await navigator.getBattery();
+            return Math.round(battery.level*100)+" %";
+        }
+        return "Non accessible (bloqué par le navigateur)";
+    }catch(e){
+        return "Non disponible";
+    }
+}
+
+function estimateRefreshRate(){
+    return new Promise(resolve=>{
+        let frames=0;
+        const start=performance.now();
+        function loop(t){
+            frames++;
+            if(t-start<500){
+                requestAnimationFrame(loop);
+            }else{
+                const fps=Math.round(frames/((t-start)/1000));
+                resolve(fps+" Hz (estimé)");
+            }
+        }
+        requestAnimationFrame(loop);
+    });
+}
+
+function makeBar(percent){
+    const filled = Math.round(percent/10);
+    return "█".repeat(filled) + "░".repeat(10-filled) + " " + percent + "%";
+}
+
+function wait(ms){
+    return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function playScanAnimation(){
+    const steps = [
+        ["Initialisation...", 10],
+        ["Analyse du navigateur...", 40],
+        ["Lecture des capacités...", 70],
+        ["Finalisation...", 100]
+    ];
+
+    for(const [label,percent] of steps){
+        scanText.innerHTML = `<span style="color:var(--accent)">${label}</span><br>${makeBar(percent)}`;
+        await wait(450);
+    }
+}
+
+async function runScan(){
+    scanPopup.style.display="flex";
+    document.body.style.overflow="hidden";
+
+    await playScanAnimation();
+
+    const results = [];
+
+    const browser = detectBrowser();
+    if(browser!=="Inconnu") results.push(["Navigateur", browser]);
+
+    if(navigator.hardwareConcurrency) results.push(["CPU", navigator.hardwareConcurrency+" cœurs détectés"]);
+
+    if(navigator.deviceMemory) results.push(["RAM", navigator.deviceMemory+" Go (estimés)"]);
+
+    results.push(["Écran", screen.width+" × "+screen.height]);
+
+    if(navigator.language) results.push(["Langue", navigator.language]);
+
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(timezone) results.push(["Fuseau horaire", timezone]);
+
+    if(navigator.connection && navigator.connection.effectiveType){
+        results.push(["Réseau", navigator.connection.effectiveType.toUpperCase()]);
+    }
+
+    const battery = await getBatteryInfo();
+    if(battery !== "Non disponible" && battery !== "Non accessible (bloqué par le navigateur)"){
+        results.push(["Batterie", battery]);
+    }
+
+    if(navigator.gpu) results.push(["WebGPU", "Compatible ✅"]);
+
+    scanText.innerHTML = results.map(([label,value])=>`<b>${label}</b><br>${value}`).join("<br><br>");
+
+    print("Scan PC lancé — "+results.length+" informations détectées.");
+}
+ 
+function applyTheme(number){
+
+    document.body.className="";
+ 
+    if(number==="0"){
+
+        localStorage.removeItem("estok-theme");
+
+        print("Thème remis par défaut.");
+
+        return;
+
+    }
+ 
+    const allowed=["1","2","3","4","5","6","13"];
+ 
+    if(!allowed.includes(number)){
+
+        print("Couleur inconnue. Essaie : color 1,2,3,4,5,6,13 ou 0.");
+
+        return;
+
+    }
+ 
+    document.body.classList.add("theme-"+number);
+
+    localStorage.setItem("estok-theme",number);
+
+    print("Thème changé : color "+number);
+
+}
+ 
+function startParty(){
+
+    party.style.display="block";
+ 
+    for(let i=0;i<360;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.background=[
+
+            "#ff00cc","#00ffff","#ffff00","#00ff66",
+
+            "#ff6600","#ffffff","#8b5cf6","#38bdf8"
+
+        ][Math.floor(Math.random()*8)];
+
+        c.style.animationDelay=Math.random()*1.2+"s";
+
+        c.style.animationDuration=2+Math.random()*3+"s";
+
+        party.appendChild(c);
+
+        setTimeout(()=>c.remove(),5200);
+
+    }
+ 
+    print("🎉 DISCO MODE ACTIVÉ !");
+
+    setTimeout(()=>party.style.display="none",7000);
+
+}
+ 
+function boot(){
+
+    print("Chargement des modules ESTOK...");
+
+    setTimeout(()=>print("Forest Engine : OK 🌲"),400);
+
+    setTimeout(()=>print("Terminal : OK"),800);
+
+    setTimeout(()=>print("Interface : prête."),1200);
+
+}
+ 
+const savedTheme=localStorage.getItem("estok-theme");
+
+if(savedTheme)document.body.classList.add("theme-"+savedTheme);
+
+boot();
+  fetch("https://countapi.mileshilliard.com/api/v1/hit/estok-ch-visites-hub")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("totalVisitors").textContent = data.value;
+    })
+    .catch(() => {
+        document.getElementById("totalVisitors").textContent = "N/A";
+    });
+
+ 
+let cmdHistory = [];
+let historyIndex = -1;
+
+input.addEventListener("keydown",function(e){
+
+    if(e.key==="ArrowUp"){
+        e.preventDefault();
+        if(cmdHistory.length===0)return;
+        if(historyIndex<cmdHistory.length-1)historyIndex++;
+        input.value=cmdHistory[cmdHistory.length-1-historyIndex];
+        return;
+    }
+
+    if(e.key==="ArrowDown"){
+        e.preventDefault();
+        if(historyIndex<=0){
+            historyIndex=-1;
+            input.value="";
+            return;
+        }
+        historyIndex--;
+        input.value=cmdHistory[cmdHistory.length-1-historyIndex];
+        return;
+    }
+
+    if(e.key!=="Enter")return;
+ 
+    const cmd=input.value.trim().toLowerCase();
+
+    if(cmd){
+        cmdHistory.push(cmd);
+        historyIndex=-1;
+    }
+
+    input.value="";
+
+    if(!cmd)return; 
+    print(`<span style="color:var(--accent)">C:\\estok&gt;</span> ${escapeHTML(cmd)}`);
+ 
+    if(cmd==="help"){
+
+        print(`
+<b>Commandes :</b><br>
+<b>/chatgpt</b> → mini ChatGPT fake<br>
+<b>clear</b> → nettoie le terminal<br>
+<b>about</b> → infos du site<br>
+<b>date</b> → date actuelle<br>
+<b>time</b> → heure actuelle<br>
+<b>dance /s</b> → lance la disco<br>
+<b>color 1</b> → bleu<br>
+<b>color 2</b> → vert<br>
+<b>color 3</b> → orange<br>
+<b>color 4</b> → violet<br>
+<b>color 5</b> → rose<br>
+<b>color 6</b> → cyan<br>
+<b>color 13</b> → violet néon<br>
+<b>color 0</b> → défaut<br>
+<b>open /ia</b><br>
+<b>open /photos</b><br>
+<b>open /projets</b><br>
+<b>open /reseaux</b><br>
+<b>open /minecraft</b><br>
+<b>matrix</b>, <b>scan</b>, <b>checkhub</b>, <b>ping</b>, <b>whoami</b>, <b>forest</b>
+
+        `);
+
+    }
+ 
+    else if(cmd==="/chatgpt")miniChatGPT();
+
+    else if(cmd==="clear")terminal.innerHTML="";
+
+    else if(cmd==="about")print("Mini-site web créé pour moi avec une IA intégrée ; n'hésitez pas à me donner des conseils ou des améliorations par mail : estoquiee30@gmail.com. ");
+
+    else if(cmd==="date")print(new Date().toLocaleDateString("fr-CH"));
+
+    else if(cmd==="time")print(new Date().toLocaleTimeString("fr-CH"));
+
+    else if(cmd==="dance /s")startParty();
+
+    else if(cmd.startsWith("color "))applyTheme(cmd.split(" ")[1]);
+
+    else if(cmd.startsWith("open "))openPage(cmd.replace("open ",""));
+
+    else if(cmd==="matrix"){
+
+        print("01000101 01010011 01010100 01001111 01001011");
+
+        print("Connexion à la forêt numérique...");
+
+        print("Système ESTOK chargé 🐍");
+
+    }
+
+    else if(cmd==="checkhub"){
+    print("Scan du hub...");
+    print("IA : haut de page ✅");
+    print("Minecraft : bas de page ✅");
+    print("Bulles : formes aléatoires ✅");
+    print("Statut : OK");
+}
+else if(cmd==="scan"){
+    runScan();
+}
+
+    else if(cmd==="ping"){
+
+        print("Ping estok.ch...");
+
+        print("Réponse : 12ms ✅");
+
+    }
+
+    else if(cmd==="whoami"){
+
+        print("Utilisateur : visiteur_estok");
+
+        print("Session : locale navigateur");
+
+    }
+
+    else if(cmd==="forest"){
+
+        print("Les arbres numériques poussent autour du Hub. HEHE");
+
+    }
+
+    else{
+
+        print("Commande inconnue. Tape <b>help</b>.");
+
+    }
+
+});
+  
+</script>
+</body>
+</html>
+ 
